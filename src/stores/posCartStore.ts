@@ -66,7 +66,6 @@ export const usePosCartStore = create<CartState>((set) => ({
       }
       return {
         lines: [
-          ...state.lines,
           {
             ProductId: line.ProductId,
             Name: line.Name,
@@ -81,6 +80,7 @@ export const usePosCartStore = create<CartState>((set) => ({
             TaxRate: line.TaxRate,
             Notes: line.Notes,
           },
+          ...state.lines,
         ],
       };
     }),
