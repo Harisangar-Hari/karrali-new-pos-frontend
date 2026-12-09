@@ -104,7 +104,10 @@ export function ProductSearch({ warehouseId, warehouseName }: Props) {
       CostPrice: p.CostPrice,
       TaxRate: p.TaxRate !== null ? Number(p.TaxRate) : null,
       Discount: Number(p.Discount ?? 0),
-      DiscountAmount: Number(p.DiscountAmount ?? 0),
+      // Do not auto-apply the product's flat discount amount. Keep it as the
+      // allowed maximum (reference) so the cashier can apply it manually.
+      DiscountAmount: 0,
+      MaxDiscountAmount: Number(p.DiscountAmount ?? 0),
     });
     setInput('');
     setSearch('');

@@ -318,8 +318,8 @@ export function CartPanel({
                     <Flex vertical gap={6} style={{ marginTop: 8 }}>
                       {line.MaxDiscountAmount > 0 && (
                         <Flex align="center" gap={6}>
-                          <Tooltip
-                            title={`Max ${formatMoney(line.MaxDiscountAmount)} per unit — cannot exceed the product discount`}
+                                                      <Tooltip
+                            title={`Product discount ${formatMoney(line.MaxDiscountAmount)} per unit — reference only; enter an amount to apply`}
                           >
                             <Typography.Text
                               type="secondary"
@@ -347,7 +347,7 @@ export function CartPanel({
                             type="secondary"
                             style={{ fontSize: 10 }}
                           >
-                            max {formatMoney(line.MaxDiscountAmount)}
+                            product disc. {formatMoney(line.MaxDiscountAmount)}
                           </Typography.Text>
                         </Flex>
                       )}
